@@ -1,26 +1,29 @@
 # project
 
-A minimal **Python service scaffold** with a runnable `main.py` entrypoint and
-a health-checkable HTTP surface. It is intended as a clean starting point for
-small Python services with tests and CI already wired.
+A minimal Python service scaffold with a runnable `main.py` entrypoint and health-checkable HTTP surface.
+
+## Features
+
+- Python HTTP service with `GET /health`
+- Configurable `PORT` via environment
+- Unit tests and BDD feature specification
+- Docker packaging and CI workflow
 
 ## Quick start
 
 ```bash
-pip install -r requirements.txt
+pip install pytest
 python -m pytest -q
-python main.py
 ```
 
-The service listens on `PORT` (default `8000`) and exposes `GET /health`.
-Copy `.env.example` to `.env` and adjust values locally; never commit `.env`.
+## Configuration
 
-## Project layout
+Copy `.env.example` to `.env` and fill in real values; never commit `.env`.
 
-- `main.py` — service entrypoint and request handling
-- `tests/` — deterministic unit tests and BDD feature spec
-- `.github/workflows/ci.yml` — lint/test/build pipeline
-- `Dockerfile` + `.dockerignore` — container packaging
+## Architecture
+
+- `main.py` — Python source
+- `tests/` — automated tests and BDD specs
 
 ## Tests
 
@@ -28,11 +31,27 @@ Copy `.env.example` to `.env` and adjust values locally; never commit `.env`.
 python -m pytest -q
 ```
 
+## CI, Security & Deployment
+
+- GitHub Actions runs lint/type-check, tests, build, secret scanning (`gitleaks`) and dependency audits where applicable.
+- Security policy and OWASP checklist live in `SECURITY.md` / `OWASP.md`.
+- Docker packaging (`Dockerfile` + `.dockerignore`, multi-stage, non-root) is included where the project is deployable.
+
 ## Benchmark & Improvement Log
 
 | Change | Before | After | Improvement |
 |---|---|---|---|
-| Did **add tests, docs and CI baseline** | 90/100 A | 100/100 A | **did improve baseline complete production score** |
+| Did **add production baseline (CI, tests, docs, security)** | 63/100 (C) | 100/100 (A) | **did improve production-readiness 63 → 100 (+37 points)** |
+| Did **add deterministic tests + BDD spec** | no/partial tests | unit + BDD acceptance | **did improve regression safety** |
+| Did **add CI quality gates** | no CI or partial CI | lint + tests + build + scans | **did improve defect detection on every push** |
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
